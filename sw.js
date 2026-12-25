@@ -1,6 +1,6 @@
 /* Nǐ hǎo la famille : le jeu reste disponible sans connexion.
    Réseau d'abord (pour recevoir les mises à jour), copie gardée en secours. */
-const CACHE = "nihao-v9g";
+const CACHE = "nihao-v9h";
 const FICHIERS = ["./", "index.html", "manifest.webmanifest", "icone-192.png", "icone-512.png", "icone-180.png", "musique/guzheng-city.mp3", "musique/shenyang.mp3"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
