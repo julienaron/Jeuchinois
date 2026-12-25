@@ -1788,8 +1788,14 @@ const Hauteur = (() => {
     for (let i = 0; i < n; i++) { if (vol[i] < seuil) continue; const f = f0(x, i * PAS); if (f) st[i] = 12 * Math.log2(f / 100) + 100; } // +100 : toujours positif
     const voix = [...st].filter(v => v > 0), med = mediane(voix);
     for (let i = 0; i < n; i++) if (st[i]) { while (st[i] - med > 9) st[i] -= 12; while (med - st[i] > 9) st[i] += 12; } // erreurs d'octave
+    const net = new Float32Array(n); // une trame qui saute loin de ses voisines (voix qui craque, octave manquée) est ramenée parmi elles
+    for (let i = 0; i < n; i++) {
+      if (!st[i]) continue; const w = []; for (let k = -7; k <= 7; k++) if (k && st[i + k]) w.push(st[i + k]);
+      if (w.length < 3) { net[i] = st[i]; continue; }
+      const m = mediane(w); let x = st[i]; if (Math.abs(x - m) > 4.5) { if (Math.abs(x + 12 - m) < 3) x += 12; else if (Math.abs(x - 12 - m) < 3) x -= 12; else x = m; } net[i] = x;
+    }
     const lisse = new Float32Array(n);
-    for (let i = 0; i < n; i++) { if (!st[i]) continue; const w = []; for (let k = -2; k <= 2; k++) if (st[i + k]) w.push(st[i + k]); lisse[i] = mediane(w); }
+    for (let i = 0; i < n; i++) { if (!net[i]) continue; const w = []; for (let k = -3; k <= 3; k++) if (net[i + k]) w.push(net[i + k]); lisse[i] = mediane(w); }
     return { st: lisse, vol, med, vmax, pas: PAS / SR };
   }
 
@@ -1866,9 +1872,11 @@ const Hauteur = (() => {
     const p = piste(son, sr), ref = refVoix && Math.abs(refVoix - 0) > 0 ? refVoix : 0, bruts = morceaux(p), n = attendus.length, voix = [...p.st].filter(v => v > 0);
     if (voix.length < 6) return { vide: true, piste: p, syllabes: [] };
     const { segs, sur } = ajuster(bruts, n, p);
+    // le milieu de la voix dans ce mot : la moyenne des hauteurs de chaque syllabe (une syllabe longue ne tire pas tout vers elle)
+    const milieux = segs.map(([a, b]) => mediane([...p.st.slice(a, b)].filter(x => x > 0))).filter(x => x > 0), centre = milieux.length >= 2 ? milieux.reduce((x, y) => x + y, 0) / milieux.length : p.med;
     const syllabes = attendus.map((att, i) => {
       const s = segs[i]; if (!s) return { att, manque: true };
-      const f = forme(p, s[0], s[1], ref && Math.abs(ref - p.med) <= 10 ? ref : p.med), dernier = i === n - 1;
+      const f = forme(p, s[0], s[1], n >= 2 ? centre : ref && Math.abs(ref - p.med) <= 6 ? ref : p.med), dernier = i === n - 1; // à plusieurs syllabes, elles se jugent entre elles ; la voix habituelle ne sert qu'aux mots d'une syllabe
       return { att, a: s[0], b: s[1], f, ...(att ? juger(att, f, dernier) : { ok: null, leger: true }) };
     });
     const notees = syllabes.filter(s => s.att && s.ok !== null && !s.manque), bonnes = notees.filter(s => s.ok || s.presque).length;
@@ -2188,12 +2196,16 @@ function modeleTon(t, dernier) { // la forme idéale, en demi-tons autour de la 
 }
 function dessinCourbe(T, r, avecRef) { // le modèle en pointillé, la voix du joueur en trait plein
   const n = T.joues.length, L = 96, H = 150, y = v => (H / 2 - Math.max(-8, Math.min(8, v)) * 8).toFixed(1);
-  let dec = 0;
-  if (r && !avecRef) { const u = r.syllabes.flatMap(s => s.f ? s.f.pts : []), m = T.joues.flatMap((t, i) => t ? modeleTon(t, i === n - 1).map(q => q[1]) : []); if (u.length && m.length) dec = m.reduce((a, b) => a + b, 0) / m.length - u.reduce((a, b) => a + b, 0) / u.length; }
+  let dec = 0, serre = 1; // la courbe du joueur : recentrée sur le modèle, et resserrée si elle déborde du cadre
+  if (r) {
+    const u = r.syllabes.flatMap(s => s.f ? s.f.pts : []), m = T.joues.flatMap((t, i) => t ? modeleTon(t, i === n - 1).map(q => q[1]) : []), moy = x => x.reduce((a, b) => a + b, 0) / x.length;
+    if (u.length && m.length) { const mu = moy(u), ecart = Math.max(...u.map(q => Math.abs(q - mu))); serre = ecart > 7 ? 7 / ecart : 1; dec = moy(m) - mu * serre; }
+  }
+  const doux = pts => pts.map((q, k) => { const w = pts.slice(Math.max(0, k - 2), k + 3); return w.reduce((a, b) => a + b, 0) / w.length; });
   const cols = T.joues.map((t, i) => {
     const x0 = i * L + 12, w = L - 24, mod = modeleTon(t, i === n - 1).map(([a, b]) => `${(x0 + a * w).toFixed(1)},${y(b)}`).join(" ");
     let moi = ""; const sy = r && r.syllabes[i];
-    if (sy && sy.f) { const pts = sy.f.pts; moi = `<polyline class="moi" pathLength="1" points="${pts.map((q, k) => `${(x0 + (k / Math.max(1, pts.length - 1)) * w).toFixed(1)},${y(q + dec)}`).join(" ")}"/>`; }
+    if (sy && sy.f) { const pts = doux(sy.f.pts).map(q => q * serre); moi = `<polyline class="moi" pathLength="1" points="${pts.map((q, k) => `${(x0 + (k / Math.max(1, pts.length - 1)) * w).toFixed(1)},${y(q + dec)}`).join(" ")}"/>`; }
     return `<g>${i ? `<line x1="${i * L}" y1="14" x2="${i * L}" y2="${H - 14}" class="sep"/>` : ""}<polyline class="modele" stroke="${COULEUR_TON[t]}" points="${mod}"/>${moi}</g>`;
   }).join("");
   const puces = T.joues.map((t, i) => { const sy = r && r.syllabes[i], etat = !sy || sy.leger || sy.ok === null || sy.manque ? "" : sy.ok ? "ok" : sy.presque ? "presque" : "ko"; return `<span class="syl ${etat}" style="--c:${COULEUR_TON[t]}"><b class="py">${esc(T.syl[i])}</b><small>${t ? `${t}${t === 1 ? "er" : "e"} ton` : "léger"}</small>${etat === "ok" ? ICO.coche : etat === "ko" ? `<small class="revoir">à retravailler</small>` : ""}</span>`; }).join("");
