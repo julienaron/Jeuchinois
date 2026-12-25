@@ -1912,6 +1912,9 @@ function avis(txt) { const a = $("#avis"); a.textContent = txt; a.classList.add(
 const CLE = "nihao-famille-v1";
 let mem = { joueur: null, profils: {} };
 try { const s = JSON.parse(localStorage.getItem(CLE) || "null"); if (s && s.profils) mem = s; } catch (e) { /* pas de mémoire ici : on joue quand même */ }
+/* Remise à zéro des scores (25 décembre) : chaque téléphone efface une fois ses points, et les anciennes lignes du classement partagé, sans cette marque, sont ignorées. */
+const RAZ = "z:1";
+if (mem.raz !== RAZ) { mem.profils = {}; mem.raz = RAZ; try { localStorage.setItem(CLE, JSON.stringify(mem)); } catch (e) { } }
 if (!mem.reglages) mem.reglages = {};
 const R = () => mem.reglages;
 const SURNOM = { elisabeth: "Mima", julien: "Juju", virginie: "Nini", patrick: "Pipa", stephanie: "Stef", celia: "Célia", nickie: "Nickie", topie: "Topie" };
@@ -1965,7 +1968,7 @@ async function synchroniser() {
     const lignes = await appelBase(`${BASE.table}?select=joueur,points,fait,serie,jour`);
     enLigne = true; distants = {};
     for (const l of lignes) {
-      if (!JOUEURS.some(j => j.id === l.joueur)) continue;
+      if (!JOUEURS.some(j => j.id === l.joueur) || !Array.isArray(l.fait) || !l.fait.includes(RAZ)) continue;
       const d = { pts: Math.max(0, Math.min(1e6, l.points | 0)), fait: {}, serie: l.serie | 0, jour: typeof l.jour === "string" ? l.jour.slice(0, 10) : "" };
       d.tenue = {};
       if (Array.isArray(l.fait)) for (const k of l.fait) if (typeof k === "string" && /^[a-z0-9:]{2,30}$/.test(k)) { const rc = k.match(/^r:([a-z]+):(\d+)$/); if (rc) { d.records = d.records || {}; d.records[rc[1]] = rc[2] / 10; continue; } const m = k.match(/^t:([cik]):([a-z]+)$/); if (m) d.tenue[{ c: "coiffe", i: "insigne", k: "cadre" }[m[1]]] = m[2]; else d.fait[k] = 1; }
@@ -1987,7 +1990,7 @@ async function synchroniser() {
 async function envoyer(id = mem.joueur) {
   const p = mem.profils[id]; if (!p || /^inv-/.test(id)) return; // les invités ne vont pas au classement partagé
   try {
-    await appelBase(`${BASE.table}?on_conflict=joueur`, { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ joueur: id, points: p.pts, fait: [...Object.keys(p.fait), ...clesTenue(p), ...clesRecords(p)], serie: p.serie, jour: p.jour, maj: new Date().toISOString() }) });
+    await appelBase(`${BASE.table}?on_conflict=joueur`, { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ joueur: id, points: p.pts, fait: [...new Set([RAZ, ...Object.keys(p.fait), ...clesTenue(p), ...clesRecords(p)])], serie: p.serie, jour: p.jour, maj: new Date().toISOString() }) });
     enLigne = true; distants[id] = { pts: p.pts, fait: { ...p.fait }, serie: p.serie, jour: p.jour, tenue: { ...(p.tenue || {}) } };
   } catch (e) { enLigne = false; }
 }
