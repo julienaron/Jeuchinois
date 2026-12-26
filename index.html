@@ -2249,7 +2249,7 @@ function exVoix(st, { hz, py, fr, consigne }) { // dire un mot : la courbe de la
   cadreSeance(`<h2 class="consigne">${consigne}</h2><div class="carte-mot serre">${han(hz)}<span class="pinyin">${esc(py)}</span><span class="sens">${esc(fr)}</span><div class="rang">${boutonSon(hz)}${boutonLent(hz)}</div></div><div class="courbe-zone" id="zone">${dessinCourbe(T, null)}</div><p class="aide" id="etat" aria-live="polite">${sandhi ? "Deux 3e tons de suite : le premier se dit comme un 2e ton. " : ""}Le pointillé montre la mélodie à suivre. Appuie sur le micro et dis-le.</p><button class="micro" id="mic" aria-label="Parler">${ICO.micro}</button><div class="rang voix-suite" id="suitev"></div><button class="bouton clair moyen" id="passe" style="align-self:center">Je ne peux pas parler maintenant</button>`, { cls: "compact" });
   essais = st.essais || 0;
   $("#passe").onclick = () => { Micro.arreter(); cancelAnimationFrame(boucle); noter(true, { sansNote: true }); suivant(); };
-  const fin = () => { cancelAnimationFrame(boucle); const g = noter(true, { sansNote: juge === false }); if (g) vibre(12); suivant(); }; // l'analyse est une estimation : jamais de faute, seulement pas de points
+  const fin = () => { cancelAnimationFrame(boucle); const g = noter(true, { sansNote: juge === false && !st.reussi }); if (g) vibre(12); suivant(); }; // l'analyse est une estimation : jamais de faute, seulement pas de points
   const montrer = r => {
     $("#zone").innerHTML = dessinCourbe(T, r, (p.voixN || 0) >= 3); $("#zone").classList.add("vue");
     juge = long || r.score === null || (!r.sur && n >= 3) ? null : r.score >= 0.6;
@@ -2258,10 +2258,11 @@ function exVoix(st, { hz, py, fr, consigne }) { // dire un mot : la courbe de la
       : juge ? `<b class="bravo">Les tons y sont !</b> ${presque ? esc(presque.conseil) : "Ta courbe suit bien le modèle."}`
         : `${rate ? `Un conseil pour <b>${esc(T.syl[r.syllabes.indexOf(rate)])}</b> : ${esc(rate.conseil)}` : "On dirait que la mélodie n'y est pas encore : réécoute le modèle et recommence."}`;
     if (juge) bip(true);
-    const encore = juge === false && essais < 3; st.essais = essais;
+    if (juge) st.reussi = true; // un essai validé reste acquis, même si on retente ensuite pour le plaisir
+    const encore = juge === false; st.essais = essais;
     $("#passe").hidden = true; $("#mic").hidden = true;
-    $("#suitev").innerHTML = `<button class="bouton clair moyen" id="moi">Ma voix</button>${encore ? `<button class="bouton moyen" id="encore" style="flex:1">Réessayer</button>` : ""}<button class="bouton ${encore ? "clair moyen" : "or"}" id="okv"${encore ? "" : ' style="flex:1"'}>${encore ? "Passer" : "Continuer"}</button>`;
-    $("#moi").onclick = () => Micro.rejouer(prise.x, prise.sr); $("#okv").onclick = fin; if (encore) $("#encore").onclick = () => montrerEtape();
+    $("#suitev").innerHTML = `<button class="bouton clair moyen" id="moi">Ma voix</button><button class="bouton ${encore ? "moyen" : "clair moyen"}" id="encore"${encore ? ' style="flex:1"' : ""}>Réessayer</button><button class="bouton ${encore ? "clair moyen" : "or"}" id="okv"${encore ? "" : ' style="flex:1"'}>${encore ? (st.reussi ? "Continuer" : "Passer") : "Continuer"}</button>`;
+    $("#moi").onclick = () => Micro.rejouer(prise.x, prise.sr); $("#okv").onclick = fin; $("#encore").onclick = () => montrerEtape();
   };
   $("#mic").onclick = async () => {
     if (Micro.actif()) return Micro.arreter();
