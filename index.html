@@ -107,7 +107,7 @@ html{--dx:28px;--dy:0px;--arr:.32s;--voy:.34s;--pose:cubic-bezier(.16,1,.3,1)}
 .peinture{position:relative;margin:0 9px;background:#f4e8cc;overflow:hidden;box-shadow:0 0 0 1px #d9c08a,0 0 0 9px #7d2a20,0 12px 30px rgba(60,30,10,.3);isolation:isolate}
 .baton{position:relative;z-index:3;display:block;height:20px;margin:0 -1px;border-radius:10px;background:linear-gradient(180deg,#5a2c16 0%,#b06a3a 28%,#8a4a24 55%,#3d1c0d 100%);box-shadow:0 6px 14px rgba(50,25,8,.38)}
 .baton::before,.baton::after{content:"";position:absolute;top:-3px;bottom:-3px;width:13px;border-radius:5px;background:linear-gradient(180deg,#d9a93f,#f6dc8a 30%,#b07d1c 70%,#6d4a0c)}.baton::before{left:0}.baton::after{right:0}
-.colophon{position:relative;z-index:2;text-align:center;padding:26px 20px 0;color:#3b3121}
+.colophon{position:relative;z-index:2;text-align:center;padding:22px 20px 0;color:#3b3121}
 .colophon b{display:block;font-family:var(--han);font-weight:600;font-size:1.5rem;letter-spacing:.14em;color:#8b2a1c}.colophon h1{font-family:var(--titre);font-weight:400;font-size:1.5rem;line-height:1.15;margin-top:4px}
 .colophon.fin-r{padding:8px 34px 46px}.colophon p{font-weight:600;color:#5b4f38}
 .cretes{position:relative;display:block;height:112px;margin:-26px -10px -58px;z-index:0;pointer-events:none}
@@ -117,7 +117,7 @@ html{--dx:28px;--dy:0px;--arr:.32s;--voy:.34s;--pose:cubic-bezier(.16,1,.3,1)}
 .brume::after{left:10%;height:70px;top:-14px;animation-duration:34s;animation-direction:alternate-reverse}.brume.vit::before,.brume.vit::after{animation-play-state:running}
 @keyframes derive-brume{from{transform:translateX(-9%)}to{transform:translateX(13%)}}
 .etape{position:relative;z-index:1}
-.etape .vue{position:relative;height:330px;cursor:pointer;outline-offset:-6px}
+.etape .vue{position:relative;height:306px;transition:height .5s cubic-bezier(.16,1,.3,1);cursor:pointer;outline-offset:-6px}
 .etape .toile{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 19%,#000 52%,rgba(0,0,0,.3) 74%,transparent 90%);mask-image:linear-gradient(180deg,transparent 0,#000 19%,#000 52%,rgba(0,0,0,.3) 74%,transparent 90%)}
 .etape .toile img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;filter:sepia(.14) saturate(.96)}
 .etape.encre .toile>img{filter:grayscale(1) sepia(.32) contrast(.72) brightness(1.24);opacity:.72}
@@ -149,10 +149,14 @@ html{--dx:28px;--dy:0px;--arr:.32s;--voy:.34s;--pose:cubic-bezier(.16,1,.3,1)}
 .noeud.fait i{background:#c0301f;border-color:#c0301f;color:#fff6e2;box-shadow:0 4px 0 #84190f}
 .noeud.suivant{color:var(--encre)}.noeud.suivant i{width:62px;height:62px;margin:-4px;background:var(--or);border-color:var(--or);color:var(--encre);box-shadow:0 5px 0 var(--or-b)}.noeud.suivant span{font-size:1.12rem}
 .marcheur{position:absolute;left:-22px;top:-70px;z-index:2;pointer-events:none;will-change:transform}.marcheur.marche .perso{animation:sautille .32s ease-in-out infinite alternate}@keyframes sautille{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+.etape.pliee .vue{height:236px}.etape.pliee .cartouche{top:40px}.etape.pliee .legende h2{font-size:1.45rem}
+.tampon-ok{display:inline-grid;place-items:center;vertical-align:.12em;width:24px;height:24px;margin:0 0 0 8px;border-radius:50%;background:#c0301f;color:#fff6e2}.tampon-ok .ico{width:16px;height:16px}.etape .etat{font-size:.88rem}
+.tenue-lien{display:flex;align-items:center;gap:14px;width:100%;text-align:left}.tenue-lien b{display:block;font-family:var(--titre);font-weight:400;font-size:1.2rem}.tenue-lien small{font-size:.9rem;font-weight:600;color:var(--doux)}
+.etape.depart.finie{height:104px}.etape.depart.finie .noeud{padding:7px 18px 9px 10px;width:max-content}.etape.depart.finie .noeud i{width:38px;height:38px}.etape.depart.finie .noeud .ico{width:20px;height:20px}.etape.depart.finie .noeud b{font-size:1.05rem}
 .etape.depart{height:132px;margin-top:6px}.etape.depart .noeud{left:50%;top:34px;translate:-50% 0;gap:12px;background:#fbf4e0;border:1px solid #cdb27a;border-radius:18px;padding:12px 18px 14px 14px;box-shadow:0 3px 10px rgba(60,35,10,.2);white-space:normal;width:min(320px,86%)}
 .depart .noeud b{display:block;font-family:var(--titre);font-weight:400;font-size:1.2rem}.depart .noeud small{font-size:.9rem;font-weight:700;color:#5b4f38}
-.page-voyage .guide-lien{position:relative;margin:4px 22px 26px;width:calc(100% - 44px);background:#fbf4e0;border:1px solid #cdb27a}
-.cta-r{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;margin-top:-6px}.cta-r .bouton{box-shadow:0 5px 0 var(--or-b),0 10px 24px rgba(50,25,8,.35)}
+.page-voyage .guide-lien{position:relative;width:auto;min-height:48px;margin:0 auto 24px;padding:8px 18px 8px 14px;border-radius:999px;background:#fbf4e0;border:1px solid #cdb27a}
+.cta-r{display:flex;gap:10px;justify-content:center;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;margin-top:-6px}.cta-r .bouton.clair{width:auto;padding:12px 20px}.page-voyage{padding-bottom:86px}.cta-r .bouton.or{box-shadow:0 5px 0 var(--or-b),0 10px 24px rgba(50,25,8,.35)}
 @media (prefers-reduced-motion:reduce){.brume::before,.brume::after,.marcheur.marche .perso{animation:none}.deplie{transition:none}}
 </style>
 </head>
@@ -2895,10 +2899,12 @@ function lancerCle(cle) {
   else if (u === "scene") lancer(cle, `${e.nom} · la scène`, seanceScene(e));
   else lancer(cle, `${e.nom} · culture`, seanceCulture(e));
 }
+function cadeauSuivant() { const p = profil(), o = OBJETS.filter(x => x.serie && !(p.objets || {})[x.id]).sort((a, b) => a.serie - b.serie)[0]; return o ? `Prochain cadeau : ${esc(minus(o.nom))}, à ${o.serie} jours d'affilée.` : "Tu as gagné tous les cadeaux de régularité !"; }
 function vueClassement() {
   const dessine = () => {
     const tab = tableau();
-    $("#app").innerHTML = `<main class="page">${entete()}<h1 class="t1">Le classement</h1><div class="rangs">${tab.map((t, i) => `<div data-rg="${t.id}" class="rg${i === 0 && t.pts ? " premier" : ""}${t.id === mem.joueur && !(i === 0 && t.pts) ? " moi" : ""}"><span class="place">${i + 1}</span>${perso(t.id, 52, i === 0 && t.pts ? "rire" : "ok")}<div><div class="nom">${esc(t.nom)}</div><span class="aide petit">${t.invite ? "Invité · " : ""}${t.lecons} séance${t.lecons > 1 ? "s" : ""}${t.serie > 1 ? ` · ${t.serie} jours d'affilée` : ""}</span></div><span class="pts">${t.pts}</span></div>`).join("")}</div><p class="aide petit" id="etatbase">${enLigne === true ? "Scores partagés entre tous les téléphones." : enLigne === false ? "Pas de connexion au classement partagé : tu vois les scores enregistrés sur ce téléphone." : "Recherche des scores des autres…"}</p><button class="bouton clair" id="maj">Actualiser</button><div class="fiche"><b>Comment gagner des points ?</b><p class="petit">10 points par bonne réponse, 20 points par séance terminée, 10 de plus pour un sans-faute, 10 de plus toutes les 5 bonnes réponses à la suite. Les jeux et les séances déjà validées rapportent moitié.</p></div></main>${onglets("classement")}`;
+    $("#app").innerHTML = `<main class="page">${entete()}<h1 class="t1">Le classement</h1>${banniereRival()}<div class="rangs">${tab.map((t, i) => `<div data-rg="${t.id}" class="rg${i === 0 && t.pts ? " premier" : ""}${t.id === mem.joueur && !(i === 0 && t.pts) ? " moi" : ""}"><span class="place">${i + 1}</span>${perso(t.id, 52, i === 0 && t.pts ? "rire" : "ok")}<div><div class="nom">${esc(t.nom)}</div><span class="aide petit">${t.invite ? "Invité · " : ""}${t.lecons} séance${t.lecons > 1 ? "s" : ""}${t.serie > 1 ? ` · ${t.serie} jours d'affilée` : ""}</span></div><span class="pts">${t.pts}</span></div>`).join("")}</div><button class="fiche tenue-lien" id="matenue">${perso(mem.joueur, 58)}<span><b>Ma tenue</b><small>${cadeauSuivant()}</small></span></button><p class="aide petit" id="etatbase">${enLigne === true ? "Scores partagés entre tous les téléphones." : enLigne === false ? "Pas de connexion au classement partagé : tu vois les scores enregistrés sur ce téléphone." : "Recherche des scores des autres…"}</p><button class="bouton clair" id="maj">Actualiser</button><div class="fiche"><b>Comment gagner des points ?</b><p class="petit">10 points par bonne réponse, 20 points par séance terminée, 10 de plus pour un sans-faute, 10 de plus toutes les 5 bonnes réponses à la suite. Les jeux et les séances déjà validées rapportent moitié.</p></div></main>${onglets("classement")}`;
+    $("#matenue").onclick = vueTenue;
     $("#maj").onclick = () => { $("#etatbase").textContent = "Recherche des scores des autres…"; synchroniser().then(() => { if ($("#etatbase")) transition("rangs", dessine); }); };
     $("#changer").onclick = vueQui; brancherOnglets();
   };
@@ -2911,11 +2917,11 @@ function vueTenue() { // le vestiaire : choisir sa coiffe, son insigne et son ca
   const dessine = () => {
     const rayon = (type, titre) => `<h2 class="t3">${titre}</h2><div class="rayon">${OBJETS.filter(o => o.type === type).map(o => { const a = p.objets[o.id]; return `<button class="objet-carte${a ? "" : " verrou"}" data-o="${o.id}" data-t="${type}" aria-pressed="${p.tenue[type] === o.id ? "true" : "false"}"${a ? "" : " disabled"}><span class="objet">${apercu(o)}</span><b>${esc(o.nom)}</b><small>${a ? (p.tenue[type] === o.id ? "Porté" : "Gagné") : esc(o.cond)}</small></button>`; }).join("")}</div>`;
     const n = Object.keys(p.objets).length;
-    $("#app").innerHTML = `<main class="page">${entete()}<h1 class="t1">Ma tenue</h1><div class="vestiaire-haut">${perso(mem.joueur, 132, "rire")}<p class="aide">${n} accessoire${n > 1 ? "s" : ""} gagné${n > 1 ? "s" : ""} sur ${OBJETS.length}. Joue chaque jour pour en débloquer d'autres : les autres voyageurs verront ta tenue.</p></div>${rayon("coiffe", "Sur la tête")}${rayon("insigne", "L'insigne")}${rayon("cadre", "Le cadre")}<button class="bouton or" id="retour-voyage">Retour au voyage</button></main>${onglets("voyage")}`;
+    $("#app").innerHTML = `<main class="page">${entete()}<h1 class="t1">Ma tenue</h1><div class="vestiaire-haut">${perso(mem.joueur, 132, "rire")}<p class="aide">${n} accessoire${n > 1 ? "s" : ""} gagné${n > 1 ? "s" : ""} sur ${OBJETS.length}. Joue chaque jour pour en débloquer d'autres : les autres voyageurs verront ta tenue.</p></div>${rayon("coiffe", "Sur la tête")}${rayon("insigne", "L'insigne")}${rayon("cadre", "Le cadre")}<button class="bouton or" id="retour-voyage">Retour au classement</button></main>${onglets("classement")}`;
     $$(".objet-carte:not(.verrou)").forEach(b => b.onclick = () => { const t = b.dataset.t; p.tenue[t] = p.tenue[t] === b.dataset.o ? null : b.dataset.o; garder(); envoyer();
       $$(`.objet-carte[data-t="${t}"]:not(.verrou)`).forEach(c => { const porte = p.tenue[t] === c.dataset.o; c.setAttribute("aria-pressed", porte ? "true" : "false"); c.querySelector("small").textContent = porte ? "Porté" : "Gagné"; });
       $(".vestiaire-haut .perso").outerHTML = perso(mem.joueur, 132, "rire"); const neuf = p.tenue[t] && $(`.vestiaire-haut .perso .${t}`); if (neuf) neuf.classList.add("enfile"); });
-    $("#retour-voyage").onclick = vueVoyage; $("#changer").onclick = vueQui; brancherOnglets();
+    $("#retour-voyage").onclick = vueClassement; $("#changer").onclick = vueQui; brancherOnglets();
   };
   dessine(); window.scrollTo(0, 0);
 }
@@ -3533,7 +3539,7 @@ const Retour = (() => {
     if ($("#feuille")) return fermerFeuille();
     if (S) return demanderQuitter();
     if ($(".fin")) return $("#ok") ? $("#ok").click() : vueAccueil();
-    ({ grand: vueMontrer, montrer: vueCarnet, themes: vueCarte, croquis: vueCarte, lieu: vueVoyage, carte: vueVoyage, tenue: vueVoyage, defis: vueJeux, jeu: vueJeux }[vueActuelle] || vueAccueil)();
+    ({ grand: vueMontrer, montrer: vueCarnet, themes: vueCarte, croquis: vueCarte, lieu: vueVoyage, carte: vueVoyage, tenue: vueClassement, defis: vueJeux, jeu: vueJeux }[vueActuelle] || vueAccueil)();
   }
   window.addEventListener("popstate", e => { const n = (e.state && e.state.n) || 0; if (muet) { muet--; prof = n; return; } prof = n; if (niveau() > 0) { recule(); setTimeout(note, 60); } else if (prof > 0) { muet++; history.go(-prof); } });
   return { note, niveau, prof: () => prof };
@@ -3753,20 +3759,16 @@ function vueVoyage() {
 <svg class="route-r" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="${finie || nb || ouverte ? "faite" : ""}" d="M50 0C50 20 ${m(84)} 24 ${m(86)} 50S${m(91)} 78 ${m(90.4)} 88S50 91 50 100"/></svg>
 <span class="cartouche" lang="zh-Hans" aria-hidden="true"><b>${esc(e.hz.slice(0, 5))}</b></span>
 ${dehors.length ? `<span class="passants" title="Ils en sont là">${dehors.map(j => perso(j, 40)).join("")}</span>` : ""}
-<div class="legende"><small class="rang-etape">${etq}</small><h2>${esc(e.nom)}</h2><p><span class="py">${esc(e.py)}</span> · ${esc(e.theme)}</p><p class="etat${finie ? " fini" : ""}">${UNITES.map(u => `<i class="${p.fait[e.id + ":" + u[0]] ? "ok" : ""}"></i>`).join("")}<span>${finie ? "Validée" : nb + " / " + UNITES.length}</span></p></div><span class="plier" aria-hidden="true"></span></div>
-<div class="deplie"><div><div class="pas-r" style="height:${PAS_0 + 4 * PAS_H + 58}px"><svg class="route-r" viewBox="0 0 100 ${PAS_0 + 4 * PAS_H + 58}" preserveAspectRatio="none" aria-hidden="true">${morceaux.map((s, k) => `<path class="${finie || (rang >= 0 ? k <= rang : k < nb) ? "faite" : ""}" d="${enSvg(s)}"/>`).join("")}</svg>${UNITES.map((u, k) => { const c = e.id + ":" + u[0], f = p.fait[c], x = pts[k + 1][0]; return `<button class="noeud${f ? " fait" : ""}${pro && pro.cle === c ? " suivant" : ""} ${x > 50 ? "vers-g" : "vers-d"}" data-k="${c}" style="left:${x}%;top:${pts[k + 1][1]}px" aria-label="${u[1]}${f ? ", déjà faite" : ""}"><i>${f ? ICO.coche : ICO[u[2]]}</i><span>${u[1]}</span></button>`; }).join("")}${ouverte && rang >= 0 && joueur().voyage !== undefined ? `<span class="marcheur" id="marcheur" data-rang="${rang}">${perso(mem.joueur, 44)}</span>` : ""}</div><button class="guide-lien" data-g="${e.id}">${p.fait[e.id + ":guide"] ? ICO.coche : ICO.culture}<span>Le guide de l'étape<small>6 fiches de culture${PRATIQUE[e.id] ? ", la carte et les infos pratiques" : ""}</small></span></button></div></div></section>`;
+<div class="legende"><h2>${esc(e.nom)}${finie ? `<i class="tampon-ok" role="img" aria-label="Validée">${ICO.coche}</i>` : ""}</h2><p>${e.bonus || e.option ? etq + " · " : ""}${esc(e.theme.replace(/^(Le bonus de Mima|L'option thé) : /, ""))}</p>${nb && !finie && !ouverte ? `<p class="etat">${nb} sur ${UNITES.length}</p>` : ""}</div><span class="plier" aria-hidden="true"></span></div>
+<div class="deplie"><div><div class="pas-r" style="height:${PAS_0 + 4 * PAS_H + 58}px"><svg class="route-r" viewBox="0 0 100 ${PAS_0 + 4 * PAS_H + 58}" preserveAspectRatio="none" aria-hidden="true">${morceaux.map((s, k) => `<path class="${finie || (rang >= 0 ? k <= rang : k < nb) ? "faite" : ""}" d="${enSvg(s)}"/>`).join("")}</svg>${UNITES.map((u, k) => { const c = e.id + ":" + u[0], f = p.fait[c], x = pts[k + 1][0]; return `<button class="noeud${f ? " fait" : ""}${pro && pro.cle === c ? " suivant" : ""} ${x > 50 ? "vers-g" : "vers-d"}" data-k="${c}" style="left:${x}%;top:${pts[k + 1][1]}px" aria-label="${u[1]}${f ? ", déjà faite" : ""}"><i>${f ? ICO.coche : ICO[u[2]]}</i><span>${u[1]}</span></button>`; }).join("")}${ouverte && rang >= 0 && joueur().voyage !== undefined ? `<span class="marcheur" id="marcheur" data-rang="${rang}">${perso(mem.joueur, 44)}</span>` : ""}</div><button class="guide-lien" data-g="${e.id}">${p.fait[e.id + ":guide"] ? ICO.coche : ICO.culture}<span>Le guide de l'étape</span></button></div></div></section>`;
   };
   const crete = (n, i) => `<span class="cretes c${n}" aria-hidden="true"><img src="${img("il-crete" + n)}" alt="" loading="lazy"${i % 2 ? ' class="miroir"' : ""}></span>`;
   const cartes = ETAPES.map((e, i) => (i ? crete(1 + i % 3, i) : "") + etape(e, i) + brume(1 + i % 2, "auto")).join("");
-  const libelle = !pro ? "" : pro.cle === "tons" ? "Commencer : les quatre tons" : `Continuer : ${pro.e.nom}, ${pro.u[1].toLowerCase()}`;
+  const libelle = !pro ? "" : pro.cle === "tons" ? "Commencer : les quatre tons" : `Continuer : ${pro.e.nom.replace("La Grande Muraille", "la Muraille").replace("Gorges du Saut du Tigre", "les gorges").replace("La médecine chinoise", "la médecine")}`;
   debloquer(p);
-  const voyageurs = JOUEURS.filter(j => j.voyage).map(j => tab.find(t => t.id === j.id)), maison = tab.filter(t => !t.voyage && t.pts > 0);
-  const suivantCadeau = OBJETS.filter(o => o.serie && !(p.objets || {})[o.id]).sort((a, b) => a.serie - b.serie)[0];
-  const equipe = `<section class="equipe" aria-label="Les voyageurs"><div class="trio">${voyageurs.map(t => `<${t.id === mem.joueur ? 'button id="matenue"' : "div"} class="membre${t.id === mem.joueur ? " moi" : ""}">${perso(t.id, 58)}<b>${esc(t.nom)}</b>${t.inconnu ? `<small class="inconnu">Score non partagé sur cet appareil</small>` : `<span class="pts">${t.pts} pts</span><small>${esc(t.ou)}</small>`}${t.serie > 1 ? `<small class="feu">${ICO.flamme}${t.serie} jours</small>` : ""}${t.id === mem.joueur ? `<small class="lien">Changer de tenue</small>` : ""}</${t.id === mem.joueur ? "button" : "div"}>`).join("")}</div>${joueur().voyage ? "" : `<button class="bouton clair moyen" id="matenue" style="align-self:center">${esc(joueur().nom)} : ${p.pts} pts · changer de tenue</button>`}${maison.length ? `<p class="aide petit">À la maison : ${maison.map(t => `${esc(t.nom)} ${t.pts} pts`).join(" · ")}</p>` : ""}<p class="petit cadeau-suivant">${suivantCadeau ? `Prochain cadeau : <b>${esc(minus(suivantCadeau.nom))}</b>, à ${suivantCadeau.serie} jours d'affilée${p.serie ? ` (tu en es à ${p.serie})` : ""}.` : "Tu as gagné tous les cadeaux de régularité !"}</p></section>`;
-  const tons = `<section class="etape depart${p.fait.tons ? " finie" : ""}" data-e="tons"><svg class="route-r" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="faite" d="M50 34C50 60 50 70 50 100"/></svg><button class="noeud${p.fait.tons ? " fait" : ""}${pro && pro.cle === "tons" ? " suivant" : ""}" data-k="tons"><i>${p.fait.tons ? ICO.coche : ICO.ton}</i><span><b>Départ : les quatre tons</b><small>${p.fait.tons ? "Validée" : "La petite musique du chinois, en 5 minutes"}</small></span></button></section>`;
-  $("#app").innerHTML = `<main class="page page-voyage">${entete()}${equipe}${banniereRival()}<div class="rouleau" id="rouleau"><span class="baton haut" aria-hidden="true"></span><div class="peinture"><header class="colophon"><b lang="zh-Hans" aria-hidden="true">从北京到香格里拉</b><h1>De Pékin à Shangri-La</h1></header>${crete(2, 0)}${tons}${cartes}<footer class="colophon fin-r">${pro ? `<p>Les paysages se peignent à mesure que tu avances.</p>` : `<b lang="zh-Hans">太棒了！</b><p>Tout le rouleau est peint. Garde la main dans la salle de jeux.</p>`}</footer></div><span class="baton bas" aria-hidden="true"></span></div>${carteAccueil()}${pro ? `<div class="cta-r"><button class="bouton or" id="go">${esc(libelle)}</button></div>` : ""}</main>${onglets("voyage")}`;
+  const tons = `<section class="etape depart${p.fait.tons ? " finie" : ""}" data-e="tons"><svg class="route-r" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="faite" d="M50 34C50 60 50 70 50 100"/></svg><button class="noeud${p.fait.tons ? " fait" : ""}${pro && pro.cle === "tons" ? " suivant" : ""}" data-k="tons"><i>${p.fait.tons ? ICO.coche : ICO.ton}</i><span><b>Les quatre tons</b>${p.fait.tons ? "" : "<small>5 minutes pour commencer</small>"}</span></button></section>`;
+  $("#app").innerHTML = `<main class="page page-voyage">${entete()}<div class="rouleau" id="rouleau"><span class="baton haut" aria-hidden="true"></span><div class="peinture"><header class="colophon"><h1>De Pékin à Shangri-La</h1></header>${crete(2, 0)}${tons}${cartes}<footer class="colophon fin-r">${pro ? `<p>Les paysages se peignent à mesure que tu avances.</p>` : `<b lang="zh-Hans">太棒了！</b><p>Tout le rouleau est peint. Garde la main dans la salle de jeux.</p>`}</footer></div><span class="baton bas" aria-hidden="true"></span></div><div class="cta-r">${pro ? `<button class="bouton or" id="go">${esc(libelle)}</button>` : ""}<button class="bouton clair" id="voircarte" aria-label="La carte du voyage">Carte</button></div></main>${onglets("voyage")}`;
   if (pro) $("#go").onclick = () => lancerCle(pro.cle);
-  if ($("#matenue")) $("#matenue").onclick = vueTenue;
   $$(".noeud").forEach(b => b.onclick = () => lancerCle(b.dataset.k));
   brancherAccueilPlus();
   $$(".etape .vue").forEach(v => { const bascule = () => basculerEtape(v.parentElement); v.onclick = bascule; v.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bascule(); } }; });
@@ -3789,7 +3791,7 @@ function arriverRouleau(p, pro, neuve) {
   const nouveau = m && (avant.e !== pro.e.id || avant.r !== rang);
   if (m) placerMarcheur(m, nouveau && !robot ? de : rang, nouveau && !robot ? 0 : 1);
   if (pro.e) { p.pas = { e: pro.e.id, r: rang }; p.peint[pro.e.id] = 1; garder(); }
-  const loin = pro.cle !== "tons" && !(pro.e.id === ETAPES[0].id && rang === 0);
+  const loin = pro.cle !== "tons";
   const suite = () => { // le voyageur marche jusqu'au prochain pas, et le paysage prend ses couleurs
     if (!sec.isConnected) return; if (neuve) sec.classList.add("se-peint"); if (!m || !nouveau || robot) return;
     const n = rang - de + 1, d = 950 * n, t0 = performance.now(); m.classList.add("marche");
@@ -3856,7 +3858,7 @@ function transition(genre, rendre) {
   t.finished.catch(() => { }).then(() => { if (moi === jetonVT) { denomme(); window.__vt = false; h.classList.remove("vt"); } });
 }
 /* chaque écran a sa place : [onglet, profondeur]. Le sens du glissement s'en déduit. */
-const PLACES = { accueil: [0, -2], qui: [0, -1], bienvenue: [0, 0], son: [0, 1], voyage: [0, 0], carte: [0, 1], themes: [0, 2], croquis: [0, 2], lieu: [0, 2], tenue: [0, 1], jeux: [1, 0], defis: [1, 1], jeu: [1, 1], classement: [2, 0], carnet: [3, 0], montrer: [3, 1], grand: [3, 2], reglages: [4, 0] };
+const PLACES = { accueil: [0, -2], qui: [0, -1], bienvenue: [0, 0], son: [0, 1], voyage: [0, 0], carte: [0, 1], themes: [0, 2], croquis: [0, 2], lieu: [0, 2], tenue: [2, 1], jeux: [1, 0], defis: [1, 1], jeu: [1, 1], classement: [2, 0], carnet: [3, 0], montrer: [3, 1], grand: [3, 2], reglages: [4, 0] };
 function habille(nom, vue) {
   return function (...a) {
     const avant = vueActuelle, A = PLACES[avant], B = PLACES[nom];
