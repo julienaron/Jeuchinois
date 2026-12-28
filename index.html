@@ -604,7 +604,7 @@ button.membre:active{transform:translateY(4px);box-shadow:0 1px 0 var(--trait)}
 .feuille-livre{grid-area:1/1;position:relative;transform-origin:0 50%;visibility:hidden}
 .feuille-livre.la{visibility:visible}
 .feuille-livre .recto,.feuille-livre .verso{border-radius:4px 12px 12px 4px;overflow:hidden}
-.feuille-livre .recto{height:100%;display:grid}.feuille-livre .verso{position:absolute;inset:0;background:linear-gradient(90deg,rgba(120,90,40,.2),transparent 22px),#f3ead3;visibility:hidden}.feuille-livre.la.dos .verso{visibility:visible}.feuille-livre.la.dos .recto{visibility:hidden}
+.feuille-livre .recto{height:100%;display:grid}.feuille-livre .verso{position:absolute;inset:0;background:linear-gradient(90deg,rgba(120,90,40,.2),transparent 22px),#f3ead3;visibility:hidden}.feuille-livre.la.au-verso .verso{visibility:visible}.feuille-livre.la.au-verso .recto{visibility:hidden}
 .feuille-livre .ombre{position:absolute;inset:0;border-radius:4px 12px 12px 4px;pointer-events:none;background:linear-gradient(90deg,rgba(60,40,10,.9),rgba(60,40,10,.25));opacity:var(--o,0)}
 .papier{position:relative;display:flex;flex-direction:column;gap:8px;min-height:min(620px,max(440px,calc(100dvh - 286px)));padding:14px 16px 32px 24px;background:linear-gradient(90deg,rgba(120,90,40,.2),transparent 22px),#fdf8ea;color:#3d3524}
 .titre-main{font-size:2.1rem;line-height:1;color:#7a2a1c}.note-main{font-size:1.46rem;line-height:1.14}
@@ -615,9 +615,9 @@ button.membre:active{transform:translateY(4px);box-shadow:0 1px 0 var(--trait)}
 .legende-wang{font-size:.88rem;font-weight:600;color:#6b6046;line-height:1.35}
 .indice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border:2px dashed #cdb888;border-radius:10px;margin-top:auto;margin-right:60px}
 .indice span{display:grid;gap:1px}.indice .han{font-size:1.35rem;color:var(--encre)}.indice .pinyin{font-weight:700;color:var(--bleu)}.indice small{color:#6b6046;font-weight:600}
-.sceau{position:absolute;right:14px;bottom:40px;width:50px;min-height:50px;padding:5px;display:grid;place-items:center;text-align:center;font-family:var(--han);font-weight:700;font-size:1rem;line-height:1.1;word-break:break-all;color:#fdf8ea;background:#c0301f;border-radius:6px;rotate:4deg}
+.sceau-wang{position:absolute;right:14px;bottom:40px;width:50px;min-height:50px;padding:5px;display:grid;place-items:center;text-align:center;font-family:var(--han);font-weight:700;font-size:1rem;line-height:1.1;word-break:break-all;color:#fdf8ea;background:#c0301f;border-radius:6px;rotate:4deg}
 .folio{position:absolute;bottom:7px;left:26px;right:18px;text-align:center;font-size:.82rem;font-weight:600;color:#7d7152}
-.papier.vide{align-items:center;justify-content:center;text-align:center}.papier.vide>.han{font-size:4.4rem;color:#d3c39a}.papier.vide .main{font-size:1.9rem;line-height:1.1}
+.papier.page-blanche{align-items:center;justify-content:center;text-align:center}.papier.page-blanche>.han{font-size:4.4rem;color:#d3c39a}.papier.page-blanche .main{font-size:1.9rem;line-height:1.1}
 .grand-sceau{position:static;width:84px;height:84px;font-size:2.6rem}
 .cuir{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:min(620px,max(440px,calc(100dvh - 286px)));padding:28px;color:#f6e2b4;background:linear-gradient(90deg,#4a2413 0 20px,#7c3f22 20px 23px,#8c4a2a 23px);box-shadow:inset 0 0 60px rgba(40,15,5,.45);text-align:center}
 .cuir .titre-cuir{font-family:var(--han);font-weight:700;font-size:4.2rem;line-height:1}.cuir b{font-family:var(--titre);font-weight:400;font-size:1.7rem}.cuir .velo{width:128px;margin:14px 0 4px}.cuir small{font-family:'Main',cursive;font-size:1.6rem}
@@ -698,7 +698,7 @@ canvas.visage{background-size:cover;background-color:#cfe9f3;display:block}
 @keyframes derive{from{translate:0 0}50%{translate:18px -52dvh}to{translate:-8px -112dvh}}
 .accueil .haut{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
 .accueil .qui{display:flex;align-items:center;gap:8px;min-height:48px;background:#fff;border:0;border-radius:999px;padding:4px 16px 4px 5px;font-weight:800}.accueil .qui .avatar{width:38px;height:38px;box-shadow:none}
-.accueil h1{margin:14px 20px 0;color:#fff;font-family:var(--titre);font-weight:400;line-height:1.02;text-shadow:0 2px 14px rgba(10,16,40,.45)}
+.accueil h1{position:relative;z-index:2;margin:14px 20px 0;color:#fff;font-family:var(--titre);font-weight:400;line-height:1.02;text-shadow:0 2px 14px rgba(10,16,40,.45)}
 .accueil h1 .han{display:block;font-size:clamp(3.4rem,17vw,4.6rem);color:var(--or)}
 .titre-a{font-size:clamp(1.9rem,9vw,2.5rem);white-space:nowrap}.titre-a .py{font-weight:800}
 .troupe{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:10px}
@@ -2430,7 +2430,7 @@ const JEUX = [
 ];
 function lancerJeu(id) { // la révision du jour rapporte ses points entiers une fois par jour
   const j = JEUX.find(x => x.id === id), bonusDuJour = id === "revision" && profil().rev !== aujourdhui();
-  lancer("revision", j.nom, j.go(), !bonusDuJour); S.jeu = id; if (bonusDuJour) S.demi = false;
+  lancer("revision", j.nom, j.go(), !bonusDuJour, j); if (S && bonusDuJour) S.demi = false;
 }
 const NOMBRE = { hz: ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"], py: ["líng", "yī", "èr", "sān", "sì", "wǔ", "liù", "qī", "bā", "jiǔ"] };
 function nombreChinois(n) { // 1 à 99
@@ -2442,10 +2442,10 @@ function nombreChinois(n) { // 1 à 99
 let S = null; // la séance en cours
 const NOTES = new Set(["ecoute", "sens", "hanzi", "pinyin", "paires", "ordre", "parle", "dis", "comp", "quiz", "ton", "vf", "ehz", "trou", "memo", "prix", "voix", "intrus"]);
 let DUREE_ECLAIR = 30;
-function lancer(cle, titre, etapes, demi) {
-  taire();
+function lancer(cle, titre, etapes, demi, jeu) {
+  taire(); if (!etapes || !etapes.length) return avis("Rien à jouer ici pour le moment : commence une étape du voyage.");
   const eid = cle.split(":")[0], guides = melange(JOUEURS.filter(j => j.voyage && j.id !== mem.joueur).map(j => j.id));
-  S = { cle, titre, steps: etapes, i: 0, pts: 0, justes: 0, total: 0, fautes: 0, combo: 0, demi: demi || !!profil().fait[cle], n0: etapes.length, decors: CULT_IMG[eid] ? [eid, ...new Set(CULT_IMG[eid])] : ["accueil"], guides };
+  S = { cle, titre, steps: etapes, i: 0, pts: 0, justes: 0, total: 0, fautes: 0, combo: 0, demi: demi || !!profil().fait[cle], n0: etapes.length, decors: CULT_IMG[eid] ? [eid, ...new Set(CULT_IMG[eid])] : [(jeu && jeu.img) || "accueil"], guides }; if (jeu) S.jeu = jeu.id;
   vueActuelle = "seance"; transition("entre", montrerEtape); Retour.note();
 }
 function points(n) { return S.demi ? Math.ceil(n / 2) : n; }
@@ -2460,8 +2460,9 @@ function cadreSeance(corps, opts = {}) {
   const pct = Math.round(100 * Math.min(S.i, S.n0) / S.n0);
   // la consigne est dite par un compagnon de voyage, devant un décor de l'étape
   if (!opts.nu) corps = corps.replace(/<h2 class="consigne">([\s\S]*?)<\/h2>/, (m, c) => `<div class="guide"><div class="decor">${illus(S.decors[S.i % S.decors.length], true)}</div><div class="ligne">${visage(S.guides[S.i % S.guides.length] || "julien", "ok", "", 'data-parle="1"')}<h2 class="parole">${c}</h2></div></div>`);
-  $("#app").innerHTML = `<div class="seance${opts.cls ? " " + opts.cls : ""}"><div class="barre"><button class="rond" id="quitter" aria-label="Quitter la séance">${ICO.croix}</button><button class="rond" id="aide" aria-label="Aide">${ICO.aide}</button><div class="avance"><div class="jauge" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.pctVu == null ? pct : S.pctVu}%"></i></div><small>${Math.min(S.i + 1, S.steps.length)} sur ${S.steps.length}${S.steps.length > S.n0 ? ` · dont ${S.steps.length - S.n0} à revoir` : ""}</small></div>${S.combo >= 2 ? `<span class="compteur combo${S.comboVu === S.combo ? "" : " neuf"}">${ICO.flamme}${S.combo}</span>` : ""}<span class="compteur or">${S.pts} pts</span></div>${corps}</div>`;
+  $("#app").innerHTML = `<div class="seance${opts.cls ? " " + opts.cls : ""}"><div class="barre"><button class="rond" id="quitter" aria-label="Quitter la séance">${ICO.croix}</button><button class="rond" id="aide" aria-label="Aide">${ICO.aide}</button><div class="avance"><div class="jauge" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${S.pctVu == null ? pct : S.pctVu}%"></i></div>${S.steps.length > 1 ? `<small>${Math.min(S.i + 1, S.steps.length)} sur ${S.steps.length}${S.steps.length > S.n0 ? ` · dont ${S.steps.length - S.n0} à revoir` : ""}</small>` : ""}</div>${S.combo >= 2 ? `<span class="compteur combo${S.comboVu === S.combo ? "" : " neuf"}">${ICO.flamme}${S.combo}</span>` : ""}<span class="compteur or">${S.pts} pts</span></div>${corps}</div>`;
   $("#quitter").onclick = demanderQuitter; $("#aide").onclick = ouvrirAide;
+  const dec = $(".guide .decor"); if (dec && !opts.cls) { dec.style.height = Math.round(Math.min(230, Math.max(108, 108 + (innerHeight - ($(".seance").lastElementChild.getBoundingClientRect().bottom + scrollY) - 190)))) + "px"; } // le décor prend la place libre : les réponses descendent sous le pouce
   if (S.pctVu != null && S.pctVu !== pct) requestAnimationFrame(() => requestAnimationFrame(() => { const j = $(".jauge i"); if (j) j.style.width = pct + "%"; }));
   S.pctVu = pct; S.comboVu = S.combo;
   window.scrollTo(0, 0);
@@ -3593,18 +3594,18 @@ function pagesWang() {
 function contenuWang(p, k, n) {
   if (p.t === "couverture") return `<div class="cuir"><span class="titre-cuir" lang="zh-Hans">老王</span><b>Lǎo Wáng</b><svg class="velo" viewBox="0 0 120 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="50" r="18"/><circle cx="94" cy="50" r="18"/><path d="M26 50L46 22H82L58 50ZM46 22L58 50M94 50L80 14H90M40 16H52M46 22L44 16"/><path d="M84 14l14-6M88 10l12 2M20 26h16v10H20z"/></g></svg><small>carnet de croquis</small></div>`;
   const pied = `<span class="folio">${k} / ${n}</span>`;
-  if (p.t === "blanche") return `<div class="papier vide"><span class="han" lang="zh-Hans" aria-hidden="true">${esc(p.e.hz)}</span><p class="main">Page encore blanche</p><p class="aide petit">Elle se remplira quand tu commenceras l'étape ${esc(p.e.nom)}.</p>${pied}</div>`;
-  if (p.t === "scellee") return `<div class="papier vide"><span class="sceau grand-sceau" aria-hidden="true">封</span><p class="main">La dernière page est collée</p><p class="aide petit">Il faudra rapporter le carnet à Shangri-La pour la voir.</p>${pied}</div>`;
-  if (p.t === "famille") return `<div class="papier"><h2 class="main titre-main">Pour les amis</h2><div class="famille-croquis">${["elisabeth", "julien", "virginie"].map(q => `<img src="${img("h-" + q + "-rire")}" alt="${esc((JOUEURS.find(j => j.id === q) || {}).nom || "")}" draggable="false">`).join("")}</div><p class="main note-main">Trois voyageurs m'ont rapporté mon carnet. Ils sont venus de très loin, et l'une d'entre eux peint mieux que moi.</p><div class="indice"><span><b lang="zh-Hans" class="han">给朋友！</b><span class="pinyin">Gěi péngyou!</span><small>Pour les amis !</small></span>${boutonSon("给朋友！", "", "elisabeth")}</div><span class="sceau" lang="zh-Hans" aria-hidden="true">老王</span>${pied}</div>`;
+  if (p.t === "blanche") return `<div class="papier page-blanche"><span class="han" lang="zh-Hans" aria-hidden="true">${esc(p.e.hz)}</span><p class="main">Page encore blanche</p><p class="aide petit">Elle se remplira quand tu commenceras l'étape ${esc(p.e.nom)}.</p>${pied}</div>`;
+  if (p.t === "scellee") return `<div class="papier page-blanche"><span class="sceau-wang grand-sceau" aria-hidden="true">封</span><p class="main">La dernière page est collée</p><p class="aide petit">Il faudra rapporter le carnet à Shangri-La pour la voir.</p>${pied}</div>`;
+  if (p.t === "famille") return `<div class="papier"><h2 class="main titre-main">Pour les amis</h2><div class="famille-croquis">${["elisabeth", "julien", "virginie"].map(q => `<img src="${img("h-" + q + "-rire")}" alt="${esc((JOUEURS.find(j => j.id === q) || {}).nom || "")}" draggable="false">`).join("")}</div><p class="main note-main">Trois voyageurs m'ont rapporté mon carnet. Ils sont venus de très loin, et l'une d'entre eux peint mieux que moi.</p><div class="indice"><span><b lang="zh-Hans" class="han">给朋友！</b><span class="pinyin">Gěi péngyou!</span><small>Pour les amis !</small></span>${boutonSon("给朋友！", "", "elisabeth")}</div><span class="sceau-wang" lang="zh-Hans" aria-hidden="true">老王</span>${pied}</div>`;
   const [note, second] = NOTES_WANG[p.e.id] || ["", null], z = indiceWang(p.e.id);
-  return `<div class="papier"><h2 class="main titre-main">${esc(p.e.nom)}</h2><figure class="croquis">${illus(p.e.id, false)}<span class="scotch" aria-hidden="true"></span></figure><div class="note-croquis">${second ? `<img class="petit-croquis" src="${img("il-" + second)}" alt="" draggable="false">` : ""}<p class="main note-main">${esc(note)}</p></div><p class="legende-wang">${esc(FIL[p.e.id].page)}</p>${z ? `<div class="indice"><span><b lang="zh-Hans" class="han">${esc(z[0])}</b><span class="pinyin">${esc(z[1])}</span><small>${esc(z[2])}</small></span>${boutonSon(z[0], "", "virginie")}</div>` : ""}<span class="sceau" lang="zh-Hans" aria-hidden="true">${esc(p.e.hz)}</span>${pied}</div>`;
+  return `<div class="papier"><h2 class="main titre-main">${esc(p.e.nom)}</h2><figure class="croquis">${illus(p.e.id, false)}<span class="scotch" aria-hidden="true"></span></figure><div class="note-croquis">${second ? `<img class="petit-croquis" src="${img("il-" + second)}" alt="" draggable="false">` : ""}<p class="main note-main">${esc(note)}</p></div><p class="legende-wang">${esc(FIL[p.e.id].page)}</p>${z ? `<div class="indice"><span><b lang="zh-Hans" class="han">${esc(z[0])}</b><span class="pinyin">${esc(z[1])}</span><small>${esc(z[2])}</small></span>${boutonSon(z[0], "", "virginie")}</div>` : ""}<span class="sceau-wang" lang="zh-Hans" aria-hidden="true">${esc(p.e.hz)}</span>${pied}</div>`;
 }
 function vueCroquis(depart) {
   const P = pagesWang(), n = P.length - 1; let cur = Math.max(0, Math.min(n, depart || 0));
   $("#app").innerHTML = `<main class="page page-livre">${entete()}<div class="tourne-pages"><button class="rond" id="pagep" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="titres"><h1 class="t2">Le carnet de Lǎo Wáng</h1><small id="ou" aria-live="polite"></small></span><button class="rond" id="pages" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="livre" id="livre" tabindex="0" role="group" aria-label="Carnet : glisse le doigt pour tourner les pages"><span class="tranche" aria-hidden="true"></span>${P.map((p, k) => `<article class="feuille-livre" data-k="${k}"><div class="recto">${contenuWang(p, k, n)}</div><span class="ombre" aria-hidden="true"></span><div class="verso" aria-hidden="true"></div></article>`).join("")}</div><button class="bouton clair" id="retour">Retour à la carte</button></main>${onglets("voyage")}`;
   const livre = $("#livre"), F = $$(".feuille-livre"), doux = !calme();
   // La rotation est calculée image par image, et c'est nous qui passons du recto au verso à mi-course : certains téléphones montrent sinon le dos de la feuille par-dessus la page.
-  const met = (f, a) => { f.__a = a; f.style.transform = a ? `rotateY(${a.toFixed(2)}deg)` : "none"; f.classList.toggle("dos", a < -90); f.style.setProperty("--o", (Math.sin(Math.min(180, -a) * Math.PI / 180) * .22).toFixed(3)); };
+  const met = (f, a) => { f.__a = a; f.style.transform = a ? `rotateY(${a.toFixed(2)}deg)` : "none"; f.classList.toggle("au-verso", a < -90); f.style.setProperty("--o", (Math.sin(Math.min(180, -a) * Math.PI / 180) * .22).toFixed(3)); };
   const angle = (f, a, anime) => {
     cancelAnimationFrame(f.__r); const de = f.__a || 0; if (!anime || de === a) return met(f, a);
     const t0 = performance.now(), d = 220 + 380 * Math.abs(a - de) / 180, pas = t => { if (!f.isConnected) return; const u = Math.min(1, Math.max(0, (t - t0) / d)), e = u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2; met(f, de + (a - de) * e); if (u < 1) f.__r = requestAnimationFrame(pas); }; f.__r = requestAnimationFrame(pas);
