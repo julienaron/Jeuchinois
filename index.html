@@ -910,6 +910,32 @@ body:not(.expert) .feuille .mot .ico{margin-left:12px;order:3}body:not(.expert) 
 .dit-cn .py,.lu-cn .py{color:var(--bleu);font-weight:800}
 .dit-cn.parle{background:rgba(36,99,180,.14);border-radius:6px}
 .titre-cn{font-size:1.35rem;margin:0}
+/* la page des chiffres */
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.chiffre{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;min-height:118px;border:2px solid var(--trait);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--trait);color:inherit;font:inherit}
+.chiffre b{font-size:2rem;line-height:1.1}.chiffre .py{font-size:1.25rem;font-weight:800;color:var(--bleu)}.chiffre .hz-t{color:var(--doux)}.chiffre small{font-size:.9rem;font-weight:600;color:var(--doux)}
+.chiffre:last-child:nth-child(10){grid-column:2}
+.chiffre.ici{background:#eef5fe;border-color:var(--bleu)}
+.chiffres-lien{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;border:2px solid #f3d98b;background:#fff6dc}
+.chiffres-lien b{display:block;font-size:1.15rem}.chiffres-lien small{display:block;font-size:.95rem;font-weight:600}.chiffres-lien .apercu{font-weight:800;font-size:1.3rem;color:var(--bleu);white-space:nowrap}.chiffres-lien .ico{margin-left:auto;flex:none;color:var(--bleu)}
+.choix-n{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+.choix-n button{min-height:48px;border:2px solid var(--trait);border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:800;font-size:1.1rem;padding:0}
+.choix-n button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+#nombre{text-align:center;margin-top:14px}#nombre p{margin:0}#nombre .gros-n{font-size:2.8rem;font-weight:800;line-height:1.1}#nombre .pinyin{font-size:1.5rem}#nombre .rang{margin-top:10px;justify-content:center}#nombre .rang .aide{text-align:left}
+.compte .tuile.tuile-aide{background:#fff3cf;box-shadow:0 3px 0 #d99a00;transition:background .4s}
+/* la recherche */
+.champ-cherche{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 16px;border:2px solid var(--trait);border-radius:16px;background:#fff;color:inherit;font:inherit;text-align:left;margin-bottom:12px}
+.champ-cherche .ico{flex:none;color:var(--bleu)}.champ-cherche:focus-within{border-color:var(--bleu)}
+.champ-cherche input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:1.15rem;min-height:54px}
+.faux-champ span{color:var(--doux);font-weight:600}
+.sujets{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.sujets button{min-height:48px;padding:8px 16px;border:2px solid var(--trait);border-radius:14px;background:#fff;color:inherit;font:inherit;font-weight:700}
+.resultat{border-bottom:2px solid #f3ecdc;padding-bottom:8px}.resultat:last-of-type{border-bottom:0}.resultat .mot{border-bottom:0;padding-bottom:2px}
+.vers-lecon{min-height:44px;padding:4px 0;border:0;background:none;color:var(--bleu);font:inherit;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.lecon-trouvee{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:2px solid #f3ecdc;background:none;color:inherit;font:inherit;text-align:left}
+.lecon-trouvee:last-child{border-bottom:0}.lecon-trouvee b,.lecon-trouvee small{display:block}.lecon-trouvee small{font-size:.95rem;font-weight:600;color:var(--doux)}.lecon-trouvee .ico,.page-cherche [data-phrase] .ico{margin-left:auto;flex:none;transform:rotate(180deg);color:var(--bleu)}
+.culture-trouvee{border-bottom:2px solid #f3ecdc;padding:10px 0}.culture-trouvee:last-child{border-bottom:0}.culture-trouvee summary{cursor:pointer;min-height:44px}.culture-trouvee summary small{display:block;color:var(--doux);font-weight:600}
+.loupe-v{position:sticky;top:78px;z-index:4;height:0;display:flex;justify-content:flex-end}.loupe-v .rond{width:52px;height:52px;margin:8px 10px 0 0;flex:none;background:#fff;color:var(--bleu);box-shadow:0 3px 10px rgba(60,40,10,.22)}#trouve{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}#trouve>*{margin:0}
 </style>
 <div class="avis" id="avis" role="status"></div>
 
@@ -2524,7 +2550,7 @@ const AIDE = {
 };
 function ouvrirAide() {
   const st = S.steps[S.i], mots = [...new Map(S.steps.filter(x => x.w).map(x => [x.w.hz, x.w])).values()];
-  feuille(`<h2 class="t2">Un coup de main</h2><p>${cn(AIDE[st.t] || "Lis la consigne en haut de l'écran, puis réponds en touchant ton choix.")}</p>${mots.length ? `<h3 class="groupe">Les mots de cette séance</h3><div class="mots">${mots.map(w => `<button class="mot" data-son="${esc(w.hz)}">${han(w.hz)}<span><span class="py">${esc(w.py)}</span><span class="fr">${esc(w.fr)}</span></span>${ICO.son}</button>`).join("")}</div>` : ""}<button class="bouton" data-fermer="1">Fermer</button>`);
+  feuille(`<h2 class="t2">Un coup de main</h2><p>${cn(AIDE[st.t] || "Lis la consigne en haut de l'écran, puis réponds en touchant ton choix.")}</p>${mots.length ? `<h3 class="groupe">Les mots de cette séance</h3><div class="mots">${mots.map(w => `<button class="mot" data-son="${esc(w.hz)}">${han(w.hz)}<span><span class="py">${esc(w.py)}</span><span class="fr">${esc(w.fr)}</span></span>${ICO.son}</button>`).join("")}</div>` : ""}${["compte", "prix"].includes(st.t) ? `<h3 class="groupe">Les chiffres</h3>${grilleChiffres()}` : ""}<button class="bouton" data-fermer="1">Fermer</button>`);
 }
 function avecRetour() { // sur les fiches à lire, on peut revenir à la fiche d'avant
   const prec = S.steps[S.i - 1], ok = $("#ok"); if (!ok || !prec || !["intro", "lire", "tonintro"].includes(prec.t)) return;
@@ -2669,15 +2695,16 @@ const EX = {
     choix({ consigne: `Trois de ces mots ${st.fam.dit}. Lequel n'en fait pas partie ?`, grille: true, cls: "mahjong", opts: lot.map(w => ({ html: duo(w.hz, w.py), ok: w === st.x })), apres: `<b>L'intrus : </b>${ligneMot(st.x)}<br>Les trois autres ${st.fam.dit} :<br>${st.ws.map(ligneMot).join("<br>")}` });
   },
   compte(st) { // les chiffres de 1 à 10 (ou de 10 à 1), dans l'ordre, contre la montre
-    const ordre = st.sens > 0 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], HZ = n => n === 10 ? "十" : NOMBRE.hz[n]; let i = 0, penalite = 0, t0 = 0, fini = false;
-    cadreSeance(`<h2 class="consigne">${st.sens > 0 ? "Compte de un à dix" : "Et maintenant, de dix à un !"}</h2><div class="rang eclair-score"><span class="gros" id="chrono">0,0</span><span class="aide">secondes</span><span class="aide pousse" id="cherche"></span></div><div class="compte mahjong">${melange(ordre).map(n => `<button class="tuile" data-n="${n}">${duo(HZ(n), n === 10 ? "shí" : NOMBRE.py[n])}</button>`).join("")}</div><p class="aide">Une erreur coûte deux secondes.</p>`);
+    const ordre = st.sens > 0 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], HZ = n => n === 10 ? "十" : NOMBRE.hz[n]; let i = 0, penalite = 0, t0 = 0, fini = false, depuis = Date.now();
+    const aider = () => { const b = $(`.compte .tuile[data-n="${ordre[i]}"]`); if (b && !fini) b.classList.add("tuile-aide"); }; // après une erreur ou six secondes de recherche, la bonne tuile se colore
+    cadreSeance(`<h2 class="consigne">${st.sens > 0 ? "Compte de un à dix" : "Et maintenant, de dix à un !"}</h2><div class="rang eclair-score"><span class="gros" id="chrono">0,0</span><span class="aide">secondes</span><span class="aide pousse" id="cherche"></span></div><div class="compte mahjong">${melange(ordre).map(n => `<button class="tuile" data-n="${n}">${duo(HZ(n), n === 10 ? "shí" : NOMBRE.py[n])}</button>`).join("")}</div><p class="aide">Une erreur coûte deux secondes. Si tu cherches longtemps, la bonne tuile se colore.</p>`);
     const temps = () => (t0 ? (Date.now() - t0) / 1000 : 0) + penalite, montre = () => { $("#cherche").textContent = i < 10 ? `Cherche le ${ordre[i]}` : ""; };
-    montre(); S.horloge = setInterval(() => { if ($("#chrono")) $("#chrono").textContent = temps().toFixed(1).replace(".", ","); }, 100);
+    montre(); S.horloge = setInterval(() => { if ($("#chrono")) $("#chrono").textContent = temps().toFixed(1).replace(".", ","); if (Date.now() - depuis > 6000) aider(); }, 100);
     $$(".compte .tuile").forEach(b => b.onclick = () => {
       if (fini || b.classList.contains("pris")) return; if (!t0) t0 = Date.now();
-      if (+b.dataset.n === ordre[i]) { b.classList.add("pris"); dire(HZ(ordre[i])); i++; montre(); vibre(8);
+      if (+b.dataset.n === ordre[i]) { b.classList.remove("tuile-aide"); b.classList.add("pris"); dire(HZ(ordre[i])); i++; depuis = Date.now(); montre(); vibre(8);
         if (i === 10) { fini = true; clearInterval(S.horloge); const t = Math.round(temps() * 10) / 10, gain = Math.max(5, Math.round(30 - t)); S.mesure = Math.round(((S.mesure || 0) + t) * 10) / 10; S.pts += points(gain); verdict(true, `Les dix chiffres en ${String(t).replace(".", ",")} secondes : +${points(gain)} points.`, { sansNote: true }); }
-      } else { penalite += 2; bip(false); vibre(30); b.classList.add("faux"); setTimeout(() => b.classList.remove("faux"), 500); }
+      } else { penalite += 2; aider(); bip(false); vibre(30); b.classList.add("faux"); setTimeout(() => b.classList.remove("faux"), 500); }
     });
   },
   eclair(st) { // un maximum de vrai ou faux avant la fin du temps
@@ -3529,6 +3556,7 @@ const Retour = (() => {
     if ($("#feuille")) return fermerFeuille();
     if (S) return demanderQuitter();
     if ($(".fin")) return $("#ok") ? $("#ok").click() : vueAccueil();
+    if (["chiffres", "cherche"].includes(vueActuelle) && $("#retour")) return $("#retour").click();
     ({ grand: vueMontrer, montrer: vueCarnet, themes: vueCarte, croquis: vueCarte, lieu: vueVoyage, carte: vueVoyage, tenue: vueClassement, defis: vueJeux, jeu: vueJeux }[vueActuelle] || vueAccueil)();
   }
   window.addEventListener("popstate", e => { const n = (e.state && e.state.n) || 0; if (muet) { muet--; prof = n; return; } prof = n; if (niveau() > 0) { recule(); setTimeout(note, 60); } else if (prof > 0) { muet++; history.go(-prof); } });
@@ -3906,6 +3934,126 @@ function texteBulle(t, avecFr) {
 }
 document.addEventListener("click", e => { const b = e.target.closest(".voir-aide"); if (!b) return; b.previousElementSibling.hidden = false; const a = b.parentNode.querySelector(".ecoute-abord"); if (a) a.remove(); b.remove(); });
 
+/* ========== Les chiffres : une page à part, toujours à portée de main ========== */
+const SE_DIT = ["ling", "i", "ar", "sanne", "sse", "ou", "lio", "tchi", "pa", "djio", "cheu"]; // à peu près, avec une oreille française
+const unChiffre = n => n === 10 ? { hz: "十", py: "shí" } : n === 0 ? { hz: "零", py: "líng" } : { hz: NOMBRE.hz[n], py: NOMBRE.py[n] };
+const grilleChiffres = (de = 1) => `<div class="chiffres">${Array.from({ length: 11 - de }, (_, i) => i + de).map(n => { const c = unChiffre(n); return `<button class="chiffre" type="button" data-son="${c.hz}" data-c="${n}" aria-label="${n}, ${c.py}"><b>${n}</b><span class="py">${c.py}</span><span class="hz-t" lang="zh-Hans">${c.hz}</span><small>« ${SE_DIT[n]} »</small></button>`; }).join("")}</div>`;
+const lienChiffres = `<button class="fiche chiffres-lien" id="chiffres" type="button"><span class="apercu" aria-hidden="true">1 2 3</span><span><b>Les chiffres</b><small>De 1 à 99, à voir et à écouter</small></span>${ICO.son}</button>`;
+function vueChiffres(retour = vueCarnet) {
+  let d = 2, u = 5, suite = 0;
+  $("#app").innerHTML = `<main class="page page-chiffres">${entete()}<h1 class="t1">Les chiffres</h1><p class="aide">Touche un chiffre pour l'entendre. Entre guillemets : à peu près comment ça sonne en français.</p><button class="bouton" id="defile">Écouter de un à dix</button>${grilleChiffres()}<section class="fiche"><h2 class="t3">Et au-delà de dix ?</h2><p class="petit">On assemble : 25, c'est « deux-dix-cinq ». Choisis une dizaine et un chiffre.</p><h3 class="groupe">Dizaines</h3><div class="choix-n" data-r="d">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}">${n}0</button>`).join("")}</div><h3 class="groupe">Chiffre</h3><div class="choix-n unites" data-r="u">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join("")}</div><div id="nombre" aria-live="polite"></div></section><button class="bouton clair" id="retour">Retour</button></main>${onglets("carnet")}`;
+  const nombre = () => {
+    const n = d * 10 + u, c = nombreChinois(n);
+    $$(".choix-n button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === (b.parentNode.dataset.r === "d" ? d : u)));
+    $("#nombre").innerHTML = `<p class="gros-n">${n}</p><p class="pinyin">${esc(c.py)}</p><p><span class="hz-t" lang="zh-Hans">${c.hz}</span></p><p class="aide">${d > 1 ? NOMS_N[d] + "-" : ""}dix${u ? "-" + NOMS_N[u] : ""}</p><div class="rang centre">${boutonSon(c.hz + "块", "grand")}<span class="aide petit">La voix le dit comme un prix :<br>« ${n} yuans », ${esc(c.py)} kuài.</span></div>`;
+  };
+  $$(".choix-n button").forEach(b => b.onclick = () => { if (b.parentNode.dataset.r === "d") d = +b.dataset.n; else u = +b.dataset.n; nombre(); });
+  const stop = () => { suite++; $$(".chiffre").forEach(x => x.classList.remove("ici")); const b = $("#defile"); if (b) b.textContent = "Écouter de un à dix"; };
+  $$(".page-chiffres .chiffre").forEach(b => b.addEventListener("click", stop));
+  $("#defile").onclick = () => { // les dix chiffres à la suite, chacun allumé quand il est dit
+    if ($("#defile").textContent === "Arrêter") return stop();
+    const moi = ++suite; let n = 1; $("#defile").textContent = "Arrêter";
+    const pas = () => { if (moi !== suite || !$(".page-chiffres")) return; $$(".chiffre").forEach(x => x.classList.toggle("ici", +x.dataset.c === n)); if (n > 10) return stop(); dire(unChiffre(n).hz); n++; setTimeout(pas, 1300); };
+    pas();
+  };
+  $("#retour").onclick = () => { suite++; retour(); }; $("#changer").onclick = vueQui; brancherOnglets(); nombre(); window.scrollTo(0, 0);
+}
+const NOMS_N = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"];
+{ const avant = vueCarnet; vueCarnet = function () { avant(); $(".surplace").insertAdjacentHTML("beforebegin", lienChiffres); $("#chiffres").onclick = () => vueChiffres(); }; }
+{ const avant = vueFicheJeu; vueFicheJeu = function (id) { // avant les jeux de chiffres, on peut les revoir
+    avant(id); if (id !== "compte" && id !== "prix") return;
+    $(".pied-jeu").insertAdjacentHTML("beforebegin", lienChiffres); $("#chiffres").onclick = () => vueChiffres(() => vueFicheJeu(id)); }; }
+
+/* ========== Chercher : un thème, un mot français, du pinyin sans accents, un chiffre ========== */
+const simple = t => String(t).toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").replace(/[^a-z0-9\u4e00-\u9fff ]/g, " ").replace(/\s+/g, " ").trim();
+const SUJETS = [ // ce qu'on tape quand on cherche un sujet, et où il se travaille
+  { nom: "Les chiffres", cles: "chiffre nombre numero compter calcul un deux trois", vers: ["muraille:l1", "muraille:l2"], page: "chiffres", fam: "chiffres", jeux: ["compte", "prix"] },
+  { nom: "Les prix", cles: "prix argent payer monnaie yuan cher marche acheter courses boutique magasin marchander combien", vers: ["shaxi:l1", "shaxi:l2", "shaxi:scene"], fam: "acheter", jeux: ["prix"] },
+  { nom: "Manger et boire", cles: "manger boire restaurant repas nourriture cuisine plat menu faim soif table commander legume viande", vers: ["kunming:l1", "kunming:l2", "kunming:scene"], fam: "manger", jeux: ["resto"] },
+  { nom: "Le chemin", cles: "chemin direction route perdu orientation gauche droite aller ou rue", vers: ["dali:l1", "dali:l2", "dali:scene"], fam: "direction" },
+  { nom: "Les transports", cles: "transport train bus taxi velo voiture gare metro avion aeroport", fam: "transport" },
+  { nom: "La politesse", cles: "politesse poli bonjour merci saluer salutation excuse pardon", vers: ["pekin:l1", "pekin:scene"], fam: "politesse" },
+  { nom: "Se présenter", cles: "presenter nom prenom appeler francais nationalite", vers: ["pekin:l2", "pekin:scene"] },
+  { nom: "La famille et les rencontres", cles: "famille mere pere fils fille enfant ami rencontre connaissance gens", vers: ["lijiang:l1", "lijiang:l2", "lijiang:scene"], fam: "gens" },
+  { nom: "La santé", cles: "sante malade maladie medecin docteur mal douleur pharmacie medicament acupuncture medecine hopital urgence", vers: ["medecine:l1", "medecine:l2", "medecine:scene"], fam: "sante" },
+  { nom: "L'hôtel", cles: "hotel auberge chambre dormir nuit lit cle reserver", vers: ["shangrila:l1", "shangrila:scene"] },
+  { nom: "L'heure et le jour", cles: "heure jour temps demain aujourd hui date calendrier", fam: "moment" },
+  { nom: "Le thé", cles: "the boisson infusion", vers: ["puer:l1", "puer:scene"] },
+  { nom: "La balade", cles: "balade marche randonnee montagne nature fatigue repos promenade", vers: ["gorges:l1", "gorges:scene"] },
+  { nom: "Les tons", cles: "ton accent prononciation prononcer melodie son", vers: ["tons"], jeux: ["tons"] },
+  { nom: "Les caractères", cles: "caractere ideogramme ecriture ecrire tracer dessin pinceau signe", jeux: ["pinceau", "loupe", "cles"] }
+];
+const NOM_UNITE = { l1: "premiers mots", l2: "la suite", l3: "pour aller plus loin", scene: "la scène", culture: "la culture" };
+function nomLecon(cle) { if (cle === "tons") return ["Les quatre tons", "Pour commencer"]; const [id, u] = cle.split(":"), e = ETAPES.find(x => x.id === id); return [e.theme, `${e.nom} · ${NOM_UNITE[u]}`]; }
+const leconDe = w => { const e = ETAPES.find(x => x.id === w.et); return w.et + ":" + ["l1", "l2", "l3"].find(k => e[k].some(m => m[0] === w.hz)); };
+const racine = m => m.length > 3 ? m.replace(/(s|x)$/, "") : m;
+function proche1(a, b) { // une seule faute de frappe d'écart
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a.length === b.length) for (let k = 0; k < a.length - 1; k++) if (a !== b && a.slice(0, k) + a[k + 1] + a[k] + a.slice(k + 2) === b) return true; // deux lettres inversées
+  let i = 0, j = 0, f = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++f > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  return f + (a.length - i) + (b.length - j) <= 1;
+}
+const VIDES = new Set("le la les un une des de du d l a au aux et en je tu il elle on ce c est pour sur dans comment dit dire mot lecon the".split(" ").filter(x => x !== "the"));
+function note1(q, texte, flou) { // 0 : rien ; plus c'est haut, plus c'est proche
+  const t = simple(texte), mots = t.split(" "), colle = t.replace(/ /g, ""), s = simple(q); if (!s) return 0;
+  if (t === s || colle === s.replace(/ /g, "")) return 10;
+  const ts = s.split(" "), utiles = ts.filter(x => !VIDES.has(x)), cherche = (utiles.length ? utiles : ts).map(racine); let n = 0;
+  for (const c of cherche) { const p = mots.some(m => racine(m) === c) ? 4 : c.length > 1 && !/^\d+$/.test(c) && mots.some(m => m.startsWith(c)) ? 2.5 : flou && c.length > 4 && mots.some(m => proche1(racine(m), c)) ? 1.5 : 0; if (!p) return /^[a-z ]+$/.test(s) && s.replace(/ /g, "").length > 2 && colle.startsWith(s.replace(/ /g, "")) ? 2 : 0; n += p; }
+  return n / cherche.length + 1 / (mots.length + 1);
+}
+const AUTREMENT = { wc: "toilettes", "petit coin": "toilettes", salut: "bonjour", hello: "bonjour", coucou: "bonjour", bye: "au revoir", sorry: "pardon", excusez: "pardon", autobus: "bus", bicyclette: "velo", apotheque: "pharmacie", note: "addition", epice: "piquant", pimente: "piquant", piment: "piquant", wifi: "mot de passe", beau: "joli" };
+function toutChercher(q, flou) {
+  q = AUTREMENT[simple(q)] || q;
+  const tri = (l, f) => l.map(x => [f(x), x]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).map(x => x[1]), max = (...v) => Math.max(0, ...v), N = t => note1(q, t, flou), han = (q.match(/[\u4e00-\u9fff]+/) || [])[0];
+  const vus = new Set(), lexique = [...TOUS, ...PANNEAUX.map(w => ({ ...w, ou: "Les panneaux" })), ...ALIMENTS.map(w => ({ ...w, ou: "Au menu" })), ...REPONSES.map(w => ({ ...w, ou: "Ce qu'on te répond" }))].filter(w => { const k = hanSeul(w.hz); return vus.has(k) ? false : vus.add(k); });
+  const mots = tri(lexique, w => han ? (w.hz.includes(han) ? 5 : 0) : max(N(w.fr), N(w.py) * .9));
+  const sujets = tri(SUJETS, s => han ? 0 : max(N(s.nom), N(s.cles)));
+  const lecons = new Set(sujets.slice(0, 2).flatMap(s => s.vers || [])); if (!han) ETAPES.forEach(e => { if (max(N(e.nom), N(e.theme), N(e.py)) > 0) ["l1", "l2", "l3", "scene", "culture"].forEach(u => lecons.add(e.id + ":" + u)); });
+  sujets.slice(0, 2).forEach(s => { if (s.fam) FAMILLES.find(f => f.id === s.fam).mots.forEach(h => { const w = TOUS.find(t => t.hz === h); if (w && !mots.includes(w)) mots.push(w); }); });
+  mots.slice(0, 3).forEach(w => { if (w.et) lecons.add(leconDe(w)); });
+  const phrases = tri(MONTRER.flatMap(g => g.l), w => han ? (w.hz.includes(han) ? 5 : 0) : max(N(w.fr), N(w.py) * .9));
+  const fiches = tri(toutesFiches(), f => han ? ((f.hz || "").includes(han) ? 5 : 0) : max(N(f.t) * 1.5, N(f.hz || ""), N(f.x) * .5));
+  const n = /^\d{1,2}$/.test(q.trim()) && +q > 10 ? +q : 0;
+  return { n, sujets: sujets.slice(0, 2), lecons: [...lecons].slice(0, 6), mots, phrases, fiches: fiches.slice(0, 4), jeux: [...new Set(sujets.slice(0, 2).flatMap(s => s.jeux || []))].map(id => JEUX.find(j => j.id === id)).filter(Boolean) };
+}
+const LOUPE = '<svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.500 5.500"/></svg>';
+let derniereRecherche = "";
+function vueCherche(retour = vueCarnet, q = "") {
+  $("#app").innerHTML = `<main class="page page-cherche">${entete()}<h1 class="t1">Chercher</h1><label class="champ-cherche">${LOUPE}<input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Un thème, un mot…" aria-label="Chercher un thème ou un mot"></label><div id="trouve" aria-live="polite"></div><button class="bouton clair" id="retour">Retour</button></main>${onglets("carnet")}`;
+  const champ = $("#q"); champ.value = q; let tout = false;
+  const ligne = w => `<div class="resultat"><button class="mot" type="button" data-son="${esc(w.hz)}">${han(w.hz)}<span><span class="py">${esc(w.py)}</span><span class="fr">${esc(w.fr)}</span></span>${ICO.son}</button>${w.et ? `<button class="vers-lecon" type="button" data-l="${leconDe(w)}">Leçon : ${esc(nomLecon(leconDe(w))[1])}</button>` : `<small class="aide">${esc(w.ou)}, dans le carnet</small>`}</div>`;
+  const montre = () => {
+    const t = champ.value.trim(), fait = profil().fait; derniereRecherche = t;
+    if (!t) { $("#trouve").innerHTML = `<p class="aide">Écris en français ou en pinyin, sans te soucier des accents. Ou touche un sujet :</p><div class="sujets">${SUJETS.map(s => `<button type="button" data-q="${esc(s.nom)}">${esc(s.nom)}</button>`).join("")}</div>`; }
+    else {
+      let r = toutChercher(t), vide = x => !x.n && !x.lecons.length && !x.mots.length && !x.phrases.length && !x.fiches.length && !x.jeux.length, flou = false; if (vide(r)) { r = toutChercher(t, true); flou = true; }
+      const bloc = (titre, h) => h ? `<section class="fiche"><h2 class="t3">${titre}</h2>${h}</section>` : "", nb = r.n && nombreChinois(r.n);
+      $("#trouve").innerHTML = vide(r) ? `<p class="fiche">Rien trouvé pour « ${esc(t)} ». Essaie un mot plus court, ou un autre mot pour dire la même chose.</p><div class="sujets">${SUJETS.map(s => `<button type="button" data-q="${esc(s.nom)}">${esc(s.nom)}</button>`).join("")}</div>` :
+        (flou ? `<p class="aide">Rien d'exact, mais voici ce qui s'en approche.</p>` : "") +
+        (r.sujets.some(s => s.page) || nb ? lienChiffres : "") +
+        bloc(`${r.n} en chinois`, nb ? `<div class="mots"><button class="mot" type="button" data-son="${nb.hz}块">${han(nb.hz)}<span><span class="py">${esc(nb.py)}</span><span class="fr">la voix dit « ${r.n} yuans »</span></span>${ICO.son}</button></div>` : "") +
+        bloc("Les leçons", r.lecons.map(c => { const [a, b] = nomLecon(c); return `<button class="lecon-trouvee" type="button" data-l="${c}"><span><b>${esc(a)}</b><small>${esc(b)}${fait[c] ? " · déjà faite" : ""}</small></span>${ICO.fleche}</button>`; }).join("")) +
+        bloc("Les mots", r.mots.slice(0, tout ? 99 : 6).map(ligne).join("") + (!tout && r.mots.length > 6 ? `<button class="bouton clair moyen" type="button" id="toutvoir">Voir les ${r.mots.length} mots</button>` : "")) +
+        bloc("À montrer sur place", r.phrases.slice(0, 4).map(w => `<button class="mot" type="button" data-phrase="${esc(w.hz)}"><span><span class="fr">${esc(w.fr)}</span><span class="py">${esc(w.py)}</span></span>${ICO.fleche}</button>`).join("")) +
+        bloc("Les jeux", r.jeux.map(j => `<button class="lecon-trouvee" type="button" data-jeu="${j.id}"${j.pret && !j.pret() ? " disabled" : ""}><span><b>${esc(j.nom)}</b><small>${esc(j.pret && !j.pret() ? j.vide : j.txt)}</small></span>${ICO.fleche}</button>`).join("")) +
+        bloc("La culture", r.fiches.map(f => `<details class="culture-trouvee"><summary><b>${esc(f.t)}</b><small>${esc(f.e.nom)}</small></summary><p>${f.hz ? cn(f.hz) + "<br>" : ""}${cn(f.x)}</p></details>`).join(""));
+    }
+    const ici = () => vueCherche(retour, derniereRecherche);
+    $$("[data-q]").forEach(b => b.onclick = () => { champ.value = b.dataset.q; tout = false; montre(); window.scrollTo(0, 0); });
+    $$("#trouve [data-l]").forEach(b => b.onclick = () => lancerCle(b.dataset.l));
+    $$("#trouve [data-jeu]").forEach(b => b.onclick = () => vueFicheJeu(b.dataset.jeu));
+    $$("#trouve [data-phrase]").forEach(b => b.onclick = () => { vueGrand(MONTRER.flatMap(g => g.l).find(w => w.hz === b.dataset.phrase)); });
+    if ($("#chiffres")) $("#chiffres").onclick = () => vueChiffres(ici);
+    if ($("#toutvoir")) $("#toutvoir").onclick = () => { tout = true; montre(); };
+  };
+  champ.oninput = () => { tout = false; montre(); }; champ.onkeydown = e => { if (e.key === "Enter") champ.blur(); }; // la touche « loupe » du clavier le referme pour laisser voir les résultats
+  $("#retour").onclick = () => retour(); $("#changer").onclick = vueQui; brancherOnglets(); montre(); window.scrollTo(0, 0); if (!q) champ.focus({ preventScroll: true });
+}
+const barreCherche = `<button class="champ-cherche faux-champ" id="chercher" type="button">${LOUPE}<span>Chercher un thème, un mot…</span></button>`;
+{ const avant = vueCarnet; vueCarnet = function () { avant(); $("#chiffres").insertAdjacentHTML("beforebegin", barreCherche); $("#chercher").onclick = () => vueCherche(); }; }
+{ const avant = vueVoyage; vueVoyage = function (...a) { avant(...a); const h = $(".page-voyage .entete"); if (!h) return; h.insertAdjacentHTML("afterend", `<div class="loupe-v"><button class="rond" id="chercher" type="button" aria-label="Chercher un thème ou un mot">${LOUPE}</button></div>`); $("#chercher").onclick = () => vueCherche(vueVoyage); }; }
+
 grimper();
 /* ========== Le mouvement : passages d'un écran à l'autre, pièces, compteurs (inséré avant « Départ ») ==========
    Une idée tient l'ensemble : l'image du lieu accompagne le joueur. La vignette de l'étape devient le décor de la séance,
@@ -3958,7 +4106,7 @@ function transition(genre, rendre) {
   t.finished.catch(() => { }).then(() => { if (moi === jetonVT) { denomme(); window.__vt = false; h.classList.remove("vt"); } });
 }
 /* chaque écran a sa place : [onglet, profondeur]. Le sens du glissement s'en déduit. */
-const PLACES = { accueil: [0, -2], qui: [0, -1], bienvenue: [0, 0], son: [0, 1], voyage: [0, 0], carte: [0, 1], themes: [0, 2], croquis: [0, 2], lieu: [0, 2], tenue: [2, 1], jeux: [1, 0], defis: [1, 1], jeu: [1, 1], classement: [2, 0], carnet: [3, 0], montrer: [3, 1], grand: [3, 2], reglages: [4, 0] };
+const PLACES = { accueil: [0, -2], qui: [0, -1], bienvenue: [0, 0], son: [0, 1], voyage: [0, 0], carte: [0, 1], themes: [0, 2], croquis: [0, 2], lieu: [0, 2], tenue: [2, 1], jeux: [1, 0], defis: [1, 1], jeu: [1, 1], classement: [2, 0], carnet: [3, 0], montrer: [3, 1], chiffres: [3, 2], cherche: [3, 1], grand: [3, 2], reglages: [4, 0] };
 function habille(nom, vue) {
   return function (...a) {
     const avant = vueActuelle, A = PLACES[avant], B = PLACES[nom];
@@ -4012,7 +4160,7 @@ function veiller() {
 vueQui = habille("qui", vueQui); vueBienvenue = habille("bienvenue", vueBienvenue); vueTestSon = habille("son", vueTestSon);
 vueVoyage = habille("voyage", vueVoyage); vueCarte = habille("carte", vueCarte); vueThemes = habille("themes", vueThemes); vueCroquis = habille("croquis", vueCroquis); vueLieu = habille("lieu", vueLieu); vueTenue = habille("tenue", vueTenue);
 vueJeux = habille("jeux", vueJeux); vueDefis = habille("defis", vueDefis); vueClassement = habille("classement", vueClassement);
-vueCarnet = habille("carnet", vueCarnet); vueMontrer = habille("montrer", vueMontrer); vueGrand = habille("grand", vueGrand); vueReglages = habille("reglages", vueReglages);
+vueCarnet = habille("carnet", vueCarnet); vueCherche = habille("cherche", vueCherche); vueChiffres = habille("chiffres", vueChiffres); vueMontrer = habille("montrer", vueMontrer); vueGrand = habille("grand", vueGrand); vueReglages = habille("reglages", vueReglages);
 vueAccueil = habille("accueil", vueAccueil); vueFicheJeu = habille("jeu", vueFicheJeu);
 
 /* ---------- Départ ---------- */
